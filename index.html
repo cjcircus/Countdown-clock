@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>St. Croix Countdown</title>
+    
+    <!-- PWA & Mobile Home Screen Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="St. Croix '26">
+    <meta name="application-name" content="St. Croix '26">
+    <meta name="theme-color" content="#041c24">
+    <meta name="description" content="Countdown to Christiansted, St. Croix — The Cove Hotel (Dec 22–29, 2026)">
+
+    <!-- Inline SVG App Icon & Apple Touch Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%23041c24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='356' cy='156' r='54' fill='%23ff6b5b'/%3E%3Cpath d='M0 320 Q 128 270 256 320 T 512 320 L 512 512 L 0 512 Z' fill='%2314b8a6' opacity='0.65'/%3E%3Cpath d='M0 370 Q 128 320 256 370 T 512 370 L 512 512 L 0 512 Z' fill='%23062833'/%3E%3Cpath d='M180 280 C 180 210 230 160 280 150 C 245 180 230 220 235 280 Z' fill='%23f8fafc'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%23041c24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='356' cy='156' r='54' fill='%23ff6b5b'/%3E%3Cpath d='M0 320 Q 128 270 256 320 T 512 320 L 512 512 L 0 512 Z' fill='%2314b8a6' opacity='0.65'/%3E%3Cpath d='M0 370 Q 128 320 256 370 T 512 370 L 512 512 L 0 512 Z' fill='%23062833'/%3E%3Cpath d='M180 280 C 180 210 230 160 280 150 C 245 180 230 220 235 280 Z' fill='%23f8fafc'/%3E%3C/svg%3E">
+
+    <!-- Inline Web App Manifest -->
+    <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json,{"name":"St. Croix Countdown","short_name":"St. Croix","start_url":".","display":"standalone","background_color":"#041c24","theme_color":"#041c24","orientation":"portrait","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%230d9488%27/%3E%3Ccircle cx=%27356%27 cy=%27156%27 r=%2754%27 fill=%27%23ff6b5b%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
+
+    <!-- Google Fonts: Inter & JetBrains Mono for tabular numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        abyss: '#041c24',
+                        trench: '#072a36',
+                        lagoon: '#0d9488',
+                        reef: '#14b8a6',
+                        coral: '#ff6b5b',
+                        sand: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animated oceanic gradient and safe-area padding */
+        body {
+            background-color: #041c24;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        .ocean-bg {
+            background: radial-gradient(circle at 80% 12%, rgba(255, 107, 91, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 30%, rgba(20, 184, 166, 0.22) 0%, transparent 55%),
+                        linear-gradient(170deg, #062833 0%, #041c24 55%, #021218 100%);
+        }
+
+        @keyframes waveDrift {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(-25px) translateY(6px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        @keyframes waveDriftSlow {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(20px) translateY(-5px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        .animate-wave {
+            animation: waveDrift 11s ease-in-out infinite;
+        }
+
+        .animate-wave-slow {
+            animation: waveDriftSlow 15s ease-in-out infinite;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(20, 184, 166, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="ocean-bg text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden select-none">
+
+    <!-- Decorative Ambient Wave SVG Layer -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-40">
+        <svg class="absolute -bottom-8 left-0 w-[120%] h-64 text-teal-900/40 animate-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="currentColor" d="M0,192L60,186.7C120,181,240,171,360,181.3C480,192,600,224,720,218.7C840,213,960,171,1080,154.7C1200,139,1320,149,1380,154.7L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+        <svg class="absolute -bottom-10 -left-10 w-[125%] h-56 text-teal-500/10 animate-wave-slow" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="currentColor" d="M0,224L80,213.3C160,203,320,181,480,186.7C640,192,800,224,960,229.3C1120,235,1280,213,1360,202.7L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <!-- Main Mobile-First Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-4 pt-4 pb-8 flex flex-col gap-5 flex-1">
+
+        <!-- 1. Add to Home Screen Tip Banner (Dismissible & Auto-Hidden in Standalone Mode) -->
+        <div id="a2hs-banner" class="hidden bg-teal-950/85 backdrop-blur-md border border-teal-500/30 rounded-2xl p-3.5 shadow-lg transition-all duration-300">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-coral/20 border border-coral/40 flex items-center justify-center shrink-0 mt-0.5 text-coral">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="text-xs leading-relaxed text-slate-200">
+                        <p class="font-semibold text-white mb-0.5">Pin to Your Home Screen</p>
+                        <p id="a2hs-instructions" class="text-teal-200/85">Tap your browser's <span class="font-semibold text-white">Share</span> or <span class="font-semibold text-white">Menu</span> button, then select <span class="font-semibold text-coral">Add to Home Screen</span> for a native app experience.</p>
+                    </div>
+                </div>
+                <button id="dismiss-a2hs" aria-label="Dismiss tip" class="p-1.5 text-teal-300/70 hover:text-white rounded-lg hover:bg-teal-800/40 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Header & Trip Highlights Pill/Card -->
+        <header class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex h-2.5 w-2.5 rounded-full bg-coral animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-300">USVI Expedition</span>
+                </div>
+                <button id="open-settings-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-trench/90 hover:bg-teal-900/90 border border-teal-500/30 text-xs font-medium text-teal-100 transition-all active:scale-95 shadow-sm">
+                    <svg class="w-3.5 h-3.5 text-coral" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path>
+                    </svg>
+                    <span id="target-date-badge">Dec 22, 8:00 AM CST</span>
+                </button>
+            </div>
+
+            <!-- Trip Highlights Card -->
+            <div class="bg-trench/75 backdrop-blur-md border border-teal-400/20 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                            Christiansted, St. Croix
+                        </h1>
+                        <p class="text-xs sm:text-sm font-medium text-teal-200/90 mt-1 flex flex-wrap items-center gap-1.5">
+                            <span>Dec 22–29, 2026</span>
+                            <span class="text-coral">•</span>
+                            <span class="text-white font-semibold">The Cove Hotel</span>
+                        </p>
+                    </div>
+                    <!-- Scuba / Island Badge -->
+                    <div class="px-2.5 py-1.5 rounded-xl bg-teal-500/15 border border-teal-400/30 text-center shrink-0">
+                        <span class="block text-[10px] uppercase tracking-wider text-teal-300 font-semibold">Duration</span>
+                        <span class="block text-sm font-bold text-white">7 Nights</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3. Primary Live Countdown Grid -->
+        <section aria-label="Countdown Timer" class="flex flex-col gap-3">
+            <div id="countdown-status-label" class="text-center text-xs font-semibold uppercase tracking-widest text-teal-300/90">
+                Wheels Up Countdown
+            </div>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                <!-- Days -->
+                <div class="bg-gradient-to-b from-trench/95 to-abyss/95 backdrop-blur-md border border-teal-400/25 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-teal-400/60 to-transparent"></div>
+                    <span id="cd-days" class="font-mono text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">000</span>
+                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-teal-300 mt-1">Days</span>
+                </div>
+
+                <!-- Hours -->
+                <div class="bg-gradient-to-b from-trench/95 to-abyss/95 backdrop-blur-md border border-teal-400/25 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-teal-400/60 to-transparent"></div>
+                    <span id="cd-hours" class="font-mono text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">00</span>
+                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-teal-300 mt-1">Hours</span>
+                </div>
+
+                <!-- Minutes -->
+                <div class="bg-gradient-to-b from-trench/95 to-abyss/95 backdrop-blur-md border border-teal-400/25 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-teal-400/60 to-transparent"></div>
+                    <span id="cd-minutes" class="font-mono text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">00</span>
+                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-teal-300 mt-1">Mins</span>
+                </div>
+
+                <!-- Seconds (Coral Highlight) -->
+                <div class="bg-gradient-to-b from-trench/95 to-abyss/95 backdrop-blur-md border border-coral/40 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-coral to-transparent"></div>
+                    <span id="cd-seconds" class="font-mono text-3xl sm:text-4xl font-bold text-coral tabular-nums tracking-tight">00</span>
+                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-coral/90 mt-1">Secs</span>
+                </div>
+            </div>
+
+            <!-- Dual Timezone Comparison Bar (Houston CST vs St. Croix AST) -->
+            <div class="bg-trench/60 backdrop-blur-md border border-teal-500/20 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <!-- Departure Zone -->
+                <div class="flex-1 flex flex-col items-start pl-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Houston (CST)</span>
+                    </div>
+                    <span id="houston-clock" class="font-mono text-sm sm:text-base font-bold text-white tabular-nums mt-0.5">--:--:-- --</span>
+                </div>
+
+                <!-- Divider with Time Offset Pill -->
+                <div class="flex flex-col items-center px-2">
+                    <span class="px-2 py-0.5 rounded-full bg-teal-950 border border-teal-500/30 text-[10px] font-bold text-teal-300">
+                        +2 HRS
+                    </span>
+                </div>
+
+                <!-- Destination Zone -->
+                <div class="flex-1 flex flex-col items-end pr-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-coral">St. Croix (AST)</span>
+                    </div>
+                    <span id="stcroix-clock" class="font-mono text-sm sm:text-base font-bold text-white tabular-nums mt-0.5">--:--:-- --</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Compact Interactive Pre-Trip Scuba & Hiking Checklist -->
+        <section aria-label="Pre-Trip Readiness Checklist" class="bg-trench/75 backdrop-blur-md border border-teal-400/20 rounded-2xl p-4 shadow-xl flex flex-col gap-3 flex-1">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-reef" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h2 class="text-sm font-bold text-white tracking-wide">Scuba & Island Readiness</h2>
+                </div>
+                <span id="checklist-progress-text" class="text-xs font-mono font-bold text-teal-300 bg-abyss/80 px-2.5 py-0.5 rounded-full border border-teal-500/25">
+                    0/6 Ready
+                </span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-1.5 bg-abyss rounded-full overflow-hidden">
+                <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-lagoon via-reef to-coral transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- Checklist Items Container -->
+            <ul id="checklist-items" class="flex flex-col gap-2 mt-0.5">
+                <!-- Populated dynamically via JS & localStorage -->
+            </ul>
+
+            <!-- Quick Add Custom Item Form -->
+            <form id="add-item-form" class="flex items-center gap-2 mt-1 pt-2 border-t border-teal-500/15">
+                <input 
+                    type="text" 
+                    id="new-item-input" 
+                    placeholder="Add gear or task (e.g., Reef-safe sunscreen)..." 
+                    maxlength="60"
+                    class="flex-1 bg-abyss/80 border border-teal-500/25 focus:border-reef focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder-teal-400/50"
+                >
+                <button type="submit" aria-label="Add checklist item" class="px-3 py-2 rounded-xl bg-lagoon hover:bg-reef text-white text-xs font-bold transition-colors active:scale-95 shrink-0">
+                    + Add
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- 5. Edit Target Departure Date/Time Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-trench border border-teal-400/30 rounded-3xl w-full max-w-sm p-5 shadow-2xl flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-white">Departure Schedule</h3>
+                    <p class="text-xs text-teal-300/80">Adjust flight departure time (Houston CST)</p>
+                </div>
+                <button id="close-settings-btn" aria-label="Close modal" class="p-2 rounded-xl bg-abyss/70 text-teal-300 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-xs font-semibold text-teal-200">Departure Date & Time (CST / UTC-6)</span>
+                    <input 
+                        type="datetime-local" 
+                        id="departure-datetime-input"
+                        class="w-full bg-abyss border border-teal-500/35 focus:border-coral focus:outline-none rounded-xl px-3.5 py-2.5 text-sm font-mono text-white"
+                    >
+                </label>
+
+                <div class="bg-abyss/60 border border-teal-500/20 rounded-xl p-3 text-xs text-teal-200/85 leading-relaxed">
+                    <span class="font-semibold text-coral">Note:</span> St. Croix observes Atlantic Standard Time (AST, UTC-4) year-round—2 hours ahead of Houston CST in December.
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+                <button id="reset-default-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-abyss hover:bg-abyss/80 border border-teal-500/30 text-xs font-semibold text-teal-200 transition-colors">
+                    Reset Dec 22, 8 AM
+                </button>
+                <button id="save-settings-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-coral hover:bg-coral/90 text-xs font-bold text-white shadow-lg shadow-coral/25 transition-all active:scale-95">
+                    Save Time
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            // Default target: December 22, 2026 at 08:00:00 AM CST (UTC-6)
+            const DEFAULT_TARGET_ISO = '2026-12-22T08:00:00-06:00';
+            const TRIP_END_ISO = '2026-12-29T23:59:59-04:00';
+            const STORAGE_KEY_TARGET = 'stcroix_2026_target_iso';
+            const STORAGE_KEY_CHECKLIST = 'stcroix_2026_checklist_v1';
+            const STORAGE_KEY_A2HS_DISMISSED = 'stcroix_2026_a2hs_dismissed';
+
+            // Default Scuba & Island Hiking Checklist Items
+            const DEFAULT_CHECKLIST = [
+                { id: 'c1', text: 'Scuba C-Card, dive log & DAN insurance', done: false, tag: 'Scuba' },
+                { id: 'c2', text: 'Mask, snorkel, dive computer & regulator', done: false, tag: 'Scuba' },
+                { id: 'c3', text: 'Passport / Real ID & Cove Hotel confirmation', done: false, tag: 'Travel' },
+                { id: 'c4', text: 'Trail shoes & daypack (Jack & Isaac Bay hike)', done: false, tag: 'Hike' },
+                { id: 'c5', text: 'Reef-safe mineral sunscreen & rash guard', done: false, tag: 'Reef' },
+                { id: 'c6', text: 'Underwater camera housing & spare O-rings', done: false, tag: 'Scuba' }
+            ];
+
+            // State
+            let targetTimestamp = loadTargetTimestamp();
+            let checklist = loadChecklist();
+
+            // DOM Elements
+            const elDays = document.getElementById('cd-days');
+            const elHours = document.getElementById('cd-hours');
+            const elMinutes = document.getElementById('cd-minutes');
+            const elSeconds = document.getElementById('cd-seconds');
+            const elStatusLabel = document.getElementById('countdown-status-label');
+            const elTargetBadge = document.getElementById('target-date-badge');
+            const elHoustonClock = document.getElementById('houston-clock');
+            const elStCroixClock = document.getElementById('stcroix-clock');
+
+            const elChecklistList = document.getElementById('checklist-items');
+            const elProgressText = document.getElementById('checklist-progress-text');
+            const elProgressBar = document.getElementById('checklist-progress-bar');
+            const elAddItemForm = document.getElementById('add-item-form');
+            const elNewItemInput = document.getElementById('new-item-input');
+
+            const elModal = document.getElementById('settings-modal');
+            const elOpenModalBtn = document.getElementById('open-settings-btn');
+            const elCloseModalBtn = document.getElementById('close-settings-btn');
+            const elDatetimeInput = document.getElementById('departure-datetime-input');
+            const elSaveSettingsBtn = document.getElementById('save-settings-btn');
+            const elResetDefaultBtn = document.getElementById('reset-default-btn');
+
+            const elA2hsBanner = document.getElementById('a2hs-banner');
+            const elDismissA2hs = document.getElementById('dismiss-a2hs');
+            const elA2hsInstructions = document.getElementById('a2hs-instructions');
+
+            // --- Storage Helpers ---
+            function loadTargetTimestamp() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY_TARGET);
+                    if (saved) {
+                        const parsed = Date.parse(saved);
+                        if (!isNaN(parsed)) return parsed;
+                    }
+                } catch (e) {
+                    console.warn('Unable to read target timestamp from storage:', e);
+                }
+                return Date.parse(DEFAULT_TARGET_ISO);
+            }
+
+            function saveTargetIso(isoString) {
+                try {
+                    localStorage.setItem(STORAGE_KEY_TARGET, isoString);
+                } catch (e) {
+                    console.warn('Unable to save target timestamp:', e);
+                }
+                targetTimestamp = Date.parse(isoString);
+                updateTargetBadge();
+                updateClocks();
+            }
+
+            function loadChecklist() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) return parsed;
+                    }
+                } catch (e) {
+                    console.warn('Unable to read checklist from storage:', e);
+                }
+                return [...DEFAULT_CHECKLIST];
+            }
+
+            function saveChecklist() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checklist));
+                } catch (e) {
+                    console.warn('Unable to save checklist:', e);
+                }
+            }
+
+            // --- Standalone PWA Detection & Banner Logic ---
+            function initA2HSBanner() {
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                let isDismissed = false;
+                try {
+                    isDismissed = localStorage.getItem(STORAGE_KEY_A2HS_DISMISSED) === 'true';
+                } catch (e) {}
+
+                if (isStandalone || isDismissed) {
+                    elA2hsBanner.classList.add('hidden');
+                    return;
+                }
+
+                // Customize hint slightly for iOS vs Android
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                if (isIOS) {
+                    elA2hsInstructions.innerHTML = 'Tap the <span class="font-semibold text-white">Share</span> icon at the bottom of Safari, then tap <span class="font-semibold text-coral">Add to Home Screen</span>.';
+                } else {
+                    elA2hsInstructions.innerHTML = 'Tap your browser <span class="font-semibold text-white">Menu (⋮)</span> and choose <span class="font-semibold text-coral">Add to Home screen</span> or <span class="font-semibold text-coral">Install app</span>.';
+                }
+
+                elA2hsBanner.classList.remove('hidden');
+
+                elDismissA2hs.addEventListener('click', () => {
+                    elA2hsBanner.classList.add('hidden');
+                    try {
+                        localStorage.setItem(STORAGE_KEY_A2HS_DISMISSED, 'true');
+                    } catch (e) {}
+                });
+            }
+
+            // --- Target Badge & Modal Formatting ---
+            function formatCSTBadge(ts) {
+                try {
+                    const d = new Date(ts);
+                    const formatter = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Chicago',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                    return formatter.format(d) + ' CST';
+                } catch (e) {
+                    return 'Dec 22, 8:00 AM CST';
+                }
+            }
+
+            function toCSTInputString(ts) {
+                // Convert timestamp to YYYY-MM-DDTHH:mm in America/Chicago (UTC-6 in winter)
+                const d = new Date(ts);
+                const parts = new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'America/Chicago',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(d);
+
+                const map = {};
+                parts.forEach(p => { map[p.type] = p.value; });
+                const hour = map.hour === '24' ? '00' : map.hour;
+                return `${map.year}-${map.month}-${map.day}T${hour}:${map.minute}`;
+            }
+
+            function updateTargetBadge() {
+                elTargetBadge.textContent = formatCSTBadge(targetTimestamp);
+            }
+
+            // --- Live Countdown & Dual Timezone Clock ---
+            function padZero(num, size = 2) {
+                return String(num).padStart(size, '0');
+            }
+
+            function updateClocks() {
+                const now = Date.now();
+                const diff = targetTimestamp - now;
+                const tripEndTs = Date.parse(TRIP_END_ISO);
+
+                if (diff > 0) {
+                    const totalSeconds = Math.floor(diff / 1000);
+                    const days = Math.floor(totalSeconds / 86400);
+                    const hours = Math.floor((totalSeconds % 86400) / 3600);
+                    const minutes = Math.floor((totalSeconds % 3600) / 60);
+                    const seconds = totalSeconds % 60;
+
+                    elDays.textContent = days >= 100 ? String(days) : padZero(days, 2);
+                    elHours.textContent = padZero(hours);
+                    elMinutes.textContent = padZero(minutes);
+                    elSeconds.textContent = padZero(seconds);
+                    elStatusLabel.textContent = 'Wheels Up Countdown';
+                    elStatusLabel.className = 'text-center text-xs font-semibold uppercase tracking-widest text-teal-300/90';
+                } else if (now <= tripEndTs) {
+                    elDays.textContent = '00';
+                    elHours.textContent = '00';
+                    elMinutes.textContent = '00';
+                    elSeconds.textContent = '00';
+                    elStatusLabel.textContent = '🌴 In St. Croix • Dive & Explore!';
+                    elStatusLabel.className = 'text-center text-xs font-bold uppercase tracking-widest text-coral animate-pulse';
+                } else {
+                    elDays.textContent = '00';
+                    elHours.textContent = '00';
+                    elMinutes.textContent = '00';
+                    elSeconds.textContent = '00';
+                    elStatusLabel.textContent = 'Trip Completed • Christiansted 2026';
+                    elStatusLabel.className = 'text-center text-xs font-semibold uppercase tracking-widest text-teal-300/90';
+                }
+
+                // Update Live Timezones
+                const nowDate = new Date(now);
+                try {
+                    elHoustonClock.textContent = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Chicago',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    }).format(nowDate);
+
+                    // St. Croix uses America/St_Thomas (AST, UTC-4, no DST)
+                    elStCroixClock.textContent = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/St_Thomas',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    }).format(nowDate);
+                } catch (e) {
+                    // Fallback calculation if ICU timezone data is restricted
+                    const utc = now + (nowDate.getTimezoneOffset() * 60000);
+                    const cstDate = new Date(utc + (3600000 * -6));
+                    const astDate = new Date(utc + (3600000 * -4));
+                    elHoustonClock.textContent = cstDate.toLocaleTimeString('en-US');
+                    elStCroixClock.textContent = astDate.toLocaleTimeString('en-US');
+                }
+            }
+
+            // --- Interactive Checklist Rendering ---
+            function renderChecklist() {
+                elChecklistList.innerHTML = '';
+                let completedCount = 0;
+
+                checklist.forEach((item) => {
+                    if (item.done) completedCount++;
+
+                    const li = document.createElement('li');
+                    li.className = `group flex items-center justify-between gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer ${
+                        item.done 
+                            ? 'bg-abyss/45 border-teal-500/15 opacity-75' 
+                            : 'bg-abyss/80 border-teal-500/25 hover:border-teal-400/50'
+                    }`;
+
+                    // Left checkbox + label
+                    const leftWrap = document.createElement('div');
+                    leftWrap.className = 'flex items-center gap-2.5 flex-1 min-w-0';
+
+                    const checkbox = document.createElement('button');
+                    checkbox.type = 'button';
+                    checkbox.setAttribute('aria-label', `Toggle ${item.text}`);
+                    checkbox.className = `w-5 h-5 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
+                        item.done
+                            ? 'bg-reef border-reef text-abyss'
+                            : 'border-teal-400/50 bg-trench/60 text-transparent'
+                    }`;
+                    checkbox.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = `text-xs sm:text-[13px] leading-snug truncate ${
+                        item.done ? 'line-through text-teal-300/60' : 'text-slate-100 font-medium'
+                    }`;
+                    textSpan.textContent = item.text;
+
+                    leftWrap.appendChild(checkbox);
+                    leftWrap.appendChild(textSpan);
+
+                    // Right tag & delete button
+                    const rightWrap = document.createElement('div');
+                    rightWrap.className = 'flex items-center gap-1.5 shrink-0';
+
+                    if (item.tag) {
+                        const badge = document.createElement('span');
+                        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold bg-teal-950 text-teal-300 border border-teal-500/20';
+                        badge.textContent = item.tag;
+                        rightWrap.appendChild(badge);
+                    }
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.setAttribute('aria-label', 'Remove item');
+                    delBtn.className = 'p-1 text-teal-400/50 hover:text-coral rounded-lg transition-colors';
+                    delBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                    delBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        checklist = checklist.filter(i => i.id !== item.id);
+                        saveChecklist();
+                        renderChecklist();
+                    });
+
+                    rightWrap.appendChild(delBtn);
+
+                    li.appendChild(leftWrap);
+                    li.appendChild(rightWrap);
+
+                    li.addEventListener('click', () => {
+                        item.done = !item.done;
+                        saveChecklist();
+                        renderChecklist();
+                    });
+
+                    elChecklistList.appendChild(li);
+                });
+
+                const total = checklist.length;
+                const pct = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+                elProgressText.textContent = `${completedCount}/${total} Ready`;
+                elProgressBar.style.width = `${pct}%`;
+            }
+
+            elAddItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = elNewItemInput.value.trim();
+                if (!val) return;
+
+                checklist.push({
+                    id: 'custom_' + Date.now(),
+                    text: val,
+                    done: false,
+                    tag: 'Gear'
+                });
+                elNewItemInput.value = '';
+                saveChecklist();
+                renderChecklist();
+            });
+
+            // --- Modal Controls ---
+            elOpenModalBtn.addEventListener('click', () => {
+                elDatetimeInput.value = toCSTInputString(targetTimestamp);
+                elModal.classList.remove('hidden');
+                elModal.classList.add('flex');
+            });
+
+            function closeModal() {
+                elModal.classList.add('hidden');
+                elModal.classList.remove('flex');
+            }
+
+            elCloseModalBtn.addEventListener('click', closeModal);
+            elModal.addEventListener('click', (e) => {
+                if (e.target === elModal) closeModal();
+            });
+
+            elSaveSettingsBtn.addEventListener('click', () => {
+                const rawVal = elDatetimeInput.value; // YYYY-MM-DDTHH:mm
+                if (rawVal) {
+                    // Interpret entered time explicitly as CST (UTC-6)
+                    const cstIso = `${rawVal}:00-06:00`;
+                    const parsed = Date.parse(cstIso);
+                    if (!isNaN(parsed)) {
+                        saveTargetIso(cstIso);
+                    }
+                }
+                closeModal();
+            });
+
+            elResetDefaultBtn.addEventListener('click', () => {
+                saveTargetIso(DEFAULT_TARGET_ISO);
+                elDatetimeInput.value = toCSTInputString(targetTimestamp);
+                closeModal();
+            });
+
+            // --- Initialize App ---
+            initA2HSBanner();
+            updateTargetBadge();
+            renderChecklist();
+            updateClocks();
+            setInterval(updateClocks, 1000);
+        })();
+    </script>
+</body>
+</html>
