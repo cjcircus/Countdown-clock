@@ -450,20 +450,10 @@
   </div>
 
   <script>
-    // Register minimal inline Service Worker so Android Chrome enables full standalone PWA install
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-        self.addEventListener('fetch', (e) => {
-          e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
-
+        if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+    
     const STORAGE_DATE_KEY = 'stx_trip_target_iso_v1';
     const STORAGE_LIST_KEY = 'stx_trip_checklist_v1';
     const START_EPOCH = new Date('2026-11-01T00:00:00-06:00').getTime();
